@@ -709,7 +709,9 @@ const apibsrvr = new MutationObserver((mutations) => {
         const prnt_e = app_api_getelem("grphcsflpgcntnts_bttm_main");
         const chld_e_classnm = "grphcsflpgcntnts_ttm_main_crd_thumbnail";
 
-        prnt_e.innerHTML = "";
+        /* prnt_e.innerHTML = ""; */
+        let emptied_api_prnt_e = false;
+
         //1.render, 2.dowload & cache, 3.render downloaded & cached flyers
         //steps 1 & 2
         const rndr_flyrs_fuc = async (arg_cached_esponse) => {
@@ -752,6 +754,12 @@ const apibsrvr = new MutationObserver((mutations) => {
           const cachedResponse = await caches.match(`${endpoint}/${img_url}`);
 
           if (cachedResponse) {
+            //empty prnt elem only once when flyrs are actually ready
+            if (emptied_api_prnt_e === false) {
+              prnt_e.innerHTML = "";
+              emptied_api_prnt_e = true;
+              console.log("cached");
+            }
             await rndr_flyrs_fuc(cachedResponse);
           } else {
             /*  console.log(`${endpoint}/${img_url}`, obj_data[i]); */
@@ -765,6 +773,11 @@ const apibsrvr = new MutationObserver((mutations) => {
         //steps 3
         if (newly_cached_flyrs.length > 0) {
           for (let i = 0; i < newly_cached_flyrs.length; i++) {
+            if (emptied_api_prnt_e === false) {
+              prnt_e.innerHTML = "";
+              emptied_api_prnt_e = true;
+              console.log("cached");
+            }
             const img_url = `${newly_cached_flyrs[i]}.webp`;
             const cachedResponse = await caches.match(`${endpoint}/${img_url}`);
             await rndr_flyrs_fuc(cachedResponse);
