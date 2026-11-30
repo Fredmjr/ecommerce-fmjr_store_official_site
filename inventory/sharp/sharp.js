@@ -3,8 +3,8 @@ import fs from "fs";
 import path from "path";
 
 //sub dir images
-const srcDir = "public/assets/imgs";
-const distDir = "public/dist/imgs";
+/* const srcDir = "public/assets/imgs";
+const distDir = "public/dist/imgs"; */
 //sub dir images
 /* const srcDir = "public/assets/imgs/ctgry/portfolio";
 const distDir = "public/dist/imgs/ctgry/portfolio"; */
@@ -19,6 +19,10 @@ const distDir = "public/dist/imgs/ctgry/author_books/official_released_books"; *
 //show room
 /* const srcDir = "public/assets/imgs/ctgry/showroom/digital_art/covers";
 const distDir = "public/dist/imgs/ctgry/showroom/digital_art/covers"; */
+
+//logos
+const srcDir = "public/assets/logos";
+const distDir = "public/dist/logos/lightweight";
 
 if (!fs.existsSync(distDir)) {
   fs.mkdirSync(distDir, { recursive: true });
