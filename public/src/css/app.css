@@ -4845,6 +4845,11 @@ button:focus {
   height: 90%;
   cursor: pointer;
 }
+#portflpgcntnts_prtflocrds_coverimg_main_id {
+  height: 90%;
+  cursor: pointer;
+}
+
 #portflpgcntnts_archdsgn_prtflomain_lft_top_thumbimg:focus,
 #portflpgcntnts_archdsgn_prtflomain_lft_top_thumbimg:active {
   background-color: transparent;
@@ -4893,6 +4898,25 @@ button:focus {
   width: 100%;
 }
 .portflpgcntnts_archdsgn_prtflomain_crd {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  justify-content: start;
+  gap: 5px;
+  border-left: 3px solid var(--fmjr--clr1);
+  border-top: 1px solid var(--fmjr--dkr2);
+  border-right: 1px solid var(--fmjr--dkr2);
+  border-bottom: 1px solid var(--fmjr--dkr2);
+  box-shadow: 1px 1px 2px var(--fmjr--dkr3);
+  padding: 10px;
+  border-radius: 3px;
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+
+.portflpgcntnts_prtflocrds_cl {
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -8441,6 +8465,12 @@ button:focus {
     width: 100%;
   }
   .portflpgcntnts_archdsgn_prtflomain_crd {
+    width: 49%;
+    box-sizing: border-box;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .portflpgcntnts_prtflocrds_cl {
     width: 49%;
     box-sizing: border-box;
     overflow: hidden;

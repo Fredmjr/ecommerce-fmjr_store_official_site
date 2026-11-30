@@ -773,6 +773,7 @@ home.addEventListener("click", async (e) => {
       const grphics_pnl = app_api_getelem(
         "portflpgcntnts_archdsgn_prtflomain_crdhldr_gfrphcspnl",
       );
+
       grphics_pnl.innerHTML = "";
       grphics_pnl.innerHTML = `<div class="portflpgcntnts_archdsgn_prtflomain_crd">
             <div class="portflpgcntnts_archdsgn_prtflomain_crdthumgimg">
@@ -786,6 +787,30 @@ home.addEventListener("click", async (e) => {
             </div>
           </div>`;
 
+      //Design_2026 & who am i? portfolio images
+      const tmp_arr = [
+        {
+          ttl: "Graphics Design Potifolio Edtion 2026",
+          img_src: "Design_2026/low_imgs/Design_2026_1",
+        },
+        { ttl: "WHO AM I?", img_src: "who_am_i/low_imgs/who_am_i_1" },
+      ];
+      for (let i = 0; i < tmp_arr.length; i++) {
+        const chld_el = document.createElement("div");
+        chld_el.className = "portflpgcntnts_prtflocrds_cl";
+        chld_el.id = `portflpgcntnts_prtflocrds_id_${i}`;
+        chld_el.innerHTML = `
+            <div class="portflpgcntnts_archdsgn_prtflomain_crdthumgimg">
+              <img src="dist/imgs/ctgry/portfolio/${tmp_arr[i].img_src}.webp" width="30" alt="" />
+            </div>
+            <div class="portflpgcntnts_archdsgn_prtflomain_crdinfo">
+              <p class="portflpgcntnts_archdsgn_prtflomain_crdinfottl">${tmp_arr[i].ttl}</p>
+              <p class="portflpgcntnts_archdsgn_prtflomain_crdinfodate">Year 2026</p>
+            </div>
+          `;
+
+        grphics_pnl.appendChild(chld_el);
+      }
       //3. contains panel
       /*       if (data_imgs_nms) {
         console.log(data_imgs_nms);
@@ -818,6 +843,9 @@ home.addEventListener("click", async (e) => {
               );
 
               if (cachedResponse) {
+                app_api_getelem(
+                  "portflpgcntnts_archdsgn_prtflomain_lft_top",
+                ).innerHTML = "";
                 const offline_img_blob = URL.createObjectURL(
                   await cachedResponse.blob(),
                 );
@@ -975,7 +1003,7 @@ home.addEventListener("click", async (e) => {
         setTimeout(() => {
           smooth_append_anima_3(img_el, temp_img_el);
           //chnage fullview card dataset
-          c; /* onsole.log("chnageeeeeeeeeeeeeeeee", el.dataset.prtflo_img); */
+          /* console.log("chnageeeeeeeeeeeeeeeee", el.dataset.prtflo_img); */
           app_btns_getelem(
             "portflpgcntnts_archdsgn_prtflomain_lft_top_thumbimg",
           ).dataset.prtflo_img = el.dataset.prtflo_img;
@@ -1548,7 +1576,7 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
       if (emptied_prnt_e === false) {
         prnt_e.innerHTML = "";
         emptied_prnt_e = true;
-        console.log("cached");
+        /*   console.log("cached"); */
       }
       await rndr_flyrs_fuc(cachedResponse);
     } else {
@@ -1567,7 +1595,7 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
       if (emptied_prnt_e === false) {
         prnt_e.innerHTML = "";
         emptied_prnt_e = true;
-        console.log("cached");
+        /*   console.log("cached"); */
       }
       const img_url = `${newly_cached_flyrs[i]}.webp`;
       const cachedResponse = await caches.match(`${endpoint}/${img_url}`);
@@ -4544,5 +4572,145 @@ home.addEventListener("click", async (e) => {
       app_btns_getelem("cors_clss_wrkspcpg_prrgstr_stcn").innerHTML =
         data.reported_mgs;
     }
+  }
+});
+//portflio design 2026 & who am i? render
+home.addEventListener("click", async (e) => {
+  const reusable_render_ruc = async (num, img_arg, p) => {
+    const spinner = `<span><img class="ldngicn" width="15" src="dist/icons/loading.svg" style="filter: brightness(0) invert(1);" alt=""></span>`;
+    const prnt_el = app_btns_getelem("portflpgcntnts_archdsgn_prtflomain_lft");
+    prnt_el.innerHTML = "";
+    const cover_img = document.createElement("div");
+    cover_img.id = "portflpgcntnts_archdsgn_prtflomain_lft_top";
+    cover_img.innerHTML = spinner;
+
+    const plank = document.createElement("div");
+    const plank_innr = document.createElement("div");
+    plank_innr.id = "portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete";
+    plank.id = "portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_pnl";
+    plank.innerHTML = spinner;
+    prnt_el.appendChild(cover_img);
+    prnt_el.appendChild(plank);
+
+    //load - cover
+    cover_img.innerHTML = "";
+    cover_img.innerHTML = `<img 
+      src="dist/imgs/ctgry/portfolio/${img_arg}.webp"
+      id="portflpgcntnts_prtflocrds_coverimg_main_id"
+      data-prtflo_img="portflpcntnts_prtflocrds_coverimg_id_${num}"
+       style="opacity: 1; transition: opacity 1s;"
+    ></img>;`;
+
+    //load - indi imgs
+    const data = await auth_lgn_request("/api/designimgsapi", "POST", {
+      num: num,
+    });
+
+    if (data.erMgs) {
+      cover_img.innerHTML = `<div>${data.erMgs}</div>`;
+    }
+
+    if (data.fl_dir === true) {
+      for (let i = 0; i < data.fl_cunt.length; i++) {
+        const img = document.createElement("div");
+        img.className = "portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd";
+        img.innerHTML = `
+              <img class="portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd_thumbimg" data-img_fl_nm="dist/imgs/ctgry/portfolio/${p}_${i + 1}" src="dist/imgs/ctgry/portfolio/${p}_${i + 1}.webp" width="30" alt="">
+         `;
+
+        plank_innr.appendChild(img);
+      }
+
+      plank.innerHTML = "";
+      plank.appendChild(plank_innr);
+      prnt_el.appendChild(plank);
+    }
+  };
+
+  if (e.target.closest("#portflpgcntnts_prtflocrds_id_0")) {
+    const num = 0;
+    const img_cover = "Design_2026/medium_imgs/Design_2026_1";
+    const p = "Design_2026/medium_imgs/Design_2026";
+    await reusable_render_ruc(num, img_cover, p);
+  }
+
+  if (e.target.closest("#portflpgcntnts_prtflocrds_id_1")) {
+    const num = 1;
+    const img_cover = "who_am_i/medium_imgs/who_am_i_1";
+    const p = "who_am_i/medium_imgs/who_am_i";
+    await reusable_render_ruc(num, img_cover, p);
+  }
+});
+//portflio design 2026 & who am i? fullview
+home.addEventListener("click", async (e) => {
+  if (e.target.closest("#portflpgcntnts_prtflocrds_coverimg_main_id")) {
+    const img_el = app_btns_getelem(
+      "portflpgcntnts_prtflocrds_coverimg_main_id",
+    );
+
+    const float_el_pnl = app_btns_getelem("floatpop");
+    float_el_pnl.innerHTML = "";
+    float_el_pnl.style.display = "block";
+    const fullview_pnl = `<div id="fullview_pnl">
+        <div id="fullview_pnl_cntnts">
+        <div id="fullview_pnl_mid"><img src="${img_el.src}" id="fullview_pnl_mid_thumbimg"></div>
+        <div id="fullview_pnl_bttm">
+        <div id="fullview_pnl_bttm_cntntspnl">
+        <button id="fullview_pnl_top_btn">
+        <span><img id="fullview_pnl_top_btnicon" src="dist/icons/long_back_arrow.svg" width="15" class="app-icon"></span>Close Fullview</button>
+        <p id="fullview_pnl_mid_thumbimg_ttlid">Graphics Design Portfolio</p>
+        <div id="fullview_pnl_btm_endnotescntnts">
+        <p class="fullview_pnl_mid_thumbimg_txtscl"><img class="fullview_pnl_mid_thumbimg_iconscl" width="11" src="dist/icons/comments.svg" alt=""><span>0</span>Coments</p>
+        <p class="fullview_pnl_mid_thumbimg_txtscl"><img  class="fullview_pnl_mid_thumbimg_iconscl" " width="11" src="dist/icons/likes.svg" alt=""><span>0</span>Likes</p>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        `;
+
+    /*   float_el_pnl.appendChild(temp_img_el); */
+    float_el_pnl.innerHTML = fullview_pnl;
+    document.body.style.overflow = "hidden";
+    scroll_bar_fuc(app_btns_getelem("floatpop"));
+  }
+});
+//portflio design 2026 & who am i? preview
+home.addEventListener("click", async (e) => {
+  if (
+    e.target.closest(
+      ".portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd_thumbimg",
+    )
+  ) {
+    const temp_img_el = document.createElement("img");
+    temp_img_el.src = `${e.target.dataset.img_fl_nm}.webp`;
+    temp_img_el.id = "portflpgcntnts_prtflocrds_coverimg_main_id";
+    const img_el = app_btns_getelem(
+      "portflpgcntnts_archdsgn_prtflomain_lft_top",
+    );
+    img_el.innerHTML = "";
+    img_el.appendChild(temp_img_el);
+    //smooth natural append anima
+    const smooth_append_anima_3 = (parent, child) => {
+      child.style.opacity = 0;
+      child.style.transform = "translateY(20px)";
+      child.style.transition = "opacity 1.5s ease, transform 1.5s ease";
+      parent.appendChild(child);
+
+      // Force two frames so the browser registers the initial state
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          child.style.opacity = 1;
+          child.style.transform = "translateY(0)";
+        });
+      });
+    };
+    setTimeout(() => {
+      smooth_append_anima_3(img_el, temp_img_el);
+      //chnage fullview card dataset
+      app_btns_getelem(
+        "portflpgcntnts_prtflocrds_coverimg_main_id",
+      ).dataset.img_fl_nm = e.target.dataset.img_fl_nm;
+    }, 150);
   }
 });

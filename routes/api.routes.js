@@ -10,6 +10,7 @@ import {
   clbrstrntflyrsdataapiUrl,
   clbsrstrntpstrflyrsindiimgapiUrl,
   cnrsatnsapiUrl,
+  designimgsapiUrl,
   dgtlartalldataUrl,
   dtmtndataapiUrl,
   gnrlflyrsdataapiUrl,
@@ -67,5 +68,6 @@ router.get("/orderapi", orderapiUrl);
 router.post("/rprtissueapi", rprtissueapiUrl);
 router.post("/rvwsggtnsboxapi", rvwsggtnsboxapiUrl);
 router.post("/grphcdsgncrshcursrgstrtnapi", grphcdsgncrshcursrgstrtnapiUrl);
+router.post("/designimgsapi", designimgsapiUrl);
 
 export default router;

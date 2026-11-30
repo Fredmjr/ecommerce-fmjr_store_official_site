@@ -1287,3 +1287,39 @@ export const grphcdsgncrshcursrgstrtnapiUrl = async (req, res) => {
     });
   }
 };
+
+//Design_2026
+export const designimgsapiUrl = async (req, res) => {
+  const { num } = req.body;
+  try {
+    let file_path;
+
+    if (num === 1) {
+      file_path = path.join(
+        __dirname,
+        `../public/dist/imgs/ctgry/portfolio/who_am_i/low_imgs`,
+      );
+    } else {
+      file_path = path.join(
+        __dirname,
+        `../public/dist/imgs/ctgry/portfolio/Design_2026/low_imgs`,
+      );
+    }
+    const files = await fs.promises.readdir(file_path);
+    return res.status(200).json({
+      fl_dir: true,
+      fl_cunt: files,
+    });
+  } catch (error) {
+    console.log(error);
+    const erMgs_div = `
+    <p>err_code: 001</p>
+    <p>Unable to process request!</p>
+    <p>Contact customer support, if issue persists</p>
+    </div>
+    `;
+    res.status(400).json({
+      erMgs: erMgs_div,
+    });
+  }
+};
