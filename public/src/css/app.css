@@ -4855,7 +4855,8 @@ button:focus {
   background-color: transparent;
 }
 #portflpgcntnts_archdsgn_prtflomain_lft_top_thumbimg,
-.portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd {
+.portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd,
+.portflpgcntnts_archdsgn_prtflomain_crdinfo_img_crd {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -4867,14 +4868,26 @@ button:focus {
   border-radius: 1px;
   border-bottom: 2px solid transparent;
 }
-
-.portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd:hover {
+.portflpgcntnts_archdsgn_prtflomain_crdinfo_img_crd {
+  width: fit-content;
+  padding: 5px 10px;
+  background-color: var(--fmjr--dkr3);
+  cursor: pointer;
+  border-radius: 1px;
+  border-bottom: 2px solid transparent;
+}
+.portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd:hover,
+.portflpgcntnts_archdsgn_prtflomain_crdinfo_img_crd:hover {
   border-top: 2px solid var(--fmjr--clr5);
   background-color: var(--fmjr--dkr2);
 }
 .portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd_thumbimg {
   height: 80%;
 }
+.portflpgcntnts_archdsgn_prtflomain_crdinfo_img {
+  height: 80%;
+}
+
 #portflpgcntnts_archdsgn_prtflomain_lft_prvwinfo {
   width: 40%;
 }

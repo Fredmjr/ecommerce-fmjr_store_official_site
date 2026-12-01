@@ -4598,7 +4598,6 @@ home.addEventListener("click", async (e) => {
       src="dist/imgs/ctgry/portfolio/${img_arg}.webp"
       id="portflpgcntnts_prtflocrds_coverimg_main_id"
       data-prtflo_img="portflpcntnts_prtflocrds_coverimg_id_${num}"
-       style="opacity: 1; transition: opacity 1s;"
     ></img>;`;
 
     //load - indi imgs
@@ -4613,9 +4612,10 @@ home.addEventListener("click", async (e) => {
     if (data.fl_dir === true) {
       for (let i = 0; i < data.fl_cunt.length; i++) {
         const img = document.createElement("div");
-        img.className = "portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd";
+        img.className = "portflpgcntnts_archdsgn_prtflomain_crdinfo_img_crd";
+        img.dataset.img_fl_nm = `dist/imgs/ctgry/portfolio/${p}_${i + 1}`;
         img.innerHTML = `
-              <img class="portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd_thumbimg" data-img_fl_nm="dist/imgs/ctgry/portfolio/${p}_${i + 1}" src="dist/imgs/ctgry/portfolio/${p}_${i + 1}.webp" width="30" alt="">
+              <img class="portflpgcntnts_archdsgn_prtflomain_crdinfo_img" data-img_fl_nm="dist/imgs/ctgry/portfolio/${p}_${i + 1}" src="dist/imgs/ctgry/portfolio/${p}_${i + 1}.webp" width="30" alt="">
          `;
 
         plank_innr.appendChild(img);
@@ -4677,19 +4677,14 @@ home.addEventListener("click", async (e) => {
 });
 //portflio design 2026 & who am i? preview
 home.addEventListener("click", async (e) => {
-  if (
-    e.target.closest(
-      ".portflpgcntnts_archdsgn_prtflomain_lft_bttmpalete_crd_thumbimg",
-    )
-  ) {
+  if (e.target.closest(".portflpgcntnts_archdsgn_prtflomain_crdinfo_img_crd")) {
     const temp_img_el = document.createElement("img");
     temp_img_el.src = `${e.target.dataset.img_fl_nm}.webp`;
     temp_img_el.id = "portflpgcntnts_prtflocrds_coverimg_main_id";
     const img_el = app_btns_getelem(
       "portflpgcntnts_archdsgn_prtflomain_lft_top",
     );
-    img_el.innerHTML = "";
-    img_el.appendChild(temp_img_el);
+
     //smooth natural append anima
     const smooth_append_anima_3 = (parent, child) => {
       child.style.opacity = 0;
@@ -4708,6 +4703,8 @@ home.addEventListener("click", async (e) => {
     setTimeout(() => {
       smooth_append_anima_3(img_el, temp_img_el);
       //chnage fullview card dataset
+      img_el.innerHTML = "";
+      img_el.appendChild(temp_img_el);
       app_btns_getelem(
         "portflpgcntnts_prtflocrds_coverimg_main_id",
       ).dataset.img_fl_nm = e.target.dataset.img_fl_nm;
