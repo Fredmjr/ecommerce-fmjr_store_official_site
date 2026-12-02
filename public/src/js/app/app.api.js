@@ -714,7 +714,10 @@ const apibsrvr = new MutationObserver((mutations) => {
 
         //1.render, 2.dowload & cache, 3.render downloaded & cached flyers
         //steps 1 & 2
-        const rndr_flyrs_fuc = async (arg_cached_esponse) => {
+        const rndr_flyrs_fuc = async (
+          arg_cached_esponse,
+          arg_emptied_api_prnt_e,
+        ) => {
           const offline_img_blob = URL.createObjectURL(
             await arg_cached_esponse.blob(),
           );
@@ -731,6 +734,13 @@ const apibsrvr = new MutationObserver((mutations) => {
           chld_e.innerHTML = img_popuppnl;
           chld_e.style.visibility = "hidden";
           chld_e.appendChild(chld_e_img);
+
+          //empty prnt elem only once when flyrs are actually ready
+          if (arg_emptied_api_prnt_e === false) {
+            prnt_e.innerHTML = "";
+            emptied_api_prnt_e = true;
+            console.log("cached, perfect pnuema");
+          }
           prnt_e.appendChild(chld_e);
 
           //smooth anima img elem insertion
@@ -755,12 +765,12 @@ const apibsrvr = new MutationObserver((mutations) => {
 
           if (cachedResponse) {
             //empty prnt elem only once when flyrs are actually ready
-            if (emptied_api_prnt_e === false) {
+            /* if (emptied_api_prnt_e === false) {
               prnt_e.innerHTML = "";
               emptied_api_prnt_e = true;
               console.log("cached");
-            }
-            await rndr_flyrs_fuc(cachedResponse);
+            } */
+            await rndr_flyrs_fuc(cachedResponse, emptied_api_prnt_e);
           } else {
             /*  console.log(`${endpoint}/${img_url}`, obj_data[i]); */
             const cache = await caches.open(obj_data[i]);
@@ -773,14 +783,14 @@ const apibsrvr = new MutationObserver((mutations) => {
         //steps 3
         if (newly_cached_flyrs.length > 0) {
           for (let i = 0; i < newly_cached_flyrs.length; i++) {
-            if (emptied_api_prnt_e === false) {
+            /*    if (emptied_api_prnt_e === false) {
               prnt_e.innerHTML = "";
               emptied_api_prnt_e = true;
               console.log("cached");
-            }
+            } */
             const img_url = `${newly_cached_flyrs[i]}.webp`;
             const cachedResponse = await caches.match(`${endpoint}/${img_url}`);
-            await rndr_flyrs_fuc(cachedResponse);
+            await rndr_flyrs_fuc(cachedResponse, emptied_api_prnt_e);
           }
         }
       };
