@@ -687,7 +687,7 @@ const apibsrvr = new MutationObserver((mutations) => {
         const pages_arr = pages_arr_fuc(a_data);
         global_pages_arr_data = pages_arr;
         /*   console.log(pages_arr.length); */
-        app_btns_spinner_fuc(app_btns_getelem("grphcsflpgcntnts_bttm_main"));
+        /* app_btns_spinner_fuc(app_btns_getelem("grphcsflpgcntnts_bttm_main")); */
         const btns_pnl = app_btns_getelem("grphcsflpgcntnts_ttm_lwstbttm");
         btns_pnl.innerHTML = "";
 
