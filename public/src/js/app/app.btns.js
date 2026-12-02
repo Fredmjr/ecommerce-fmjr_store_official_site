@@ -1519,7 +1519,7 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
         <div class="grphcsflpgcntnts_ttm_main_crd" style="height: 250px;"><br
           /><br /><br /><br /></div>
  `;
-  console.log("skeleton");
+  console.log("skeleton script");
 
   const btns_pnl = app_btns_getelem("grphcsflpgcntnts_ttm_lwstbttm");
   btns_pnl.innerHTML = "";
