@@ -739,7 +739,6 @@ const apibsrvr = new MutationObserver((mutations) => {
           if (arg_emptied_api_prnt_e === false) {
             prnt_e.innerHTML = "";
             emptied_api_prnt_e = true;
-            console.log("cached, perfect pnuema");
           }
           prnt_e.appendChild(chld_e);
 

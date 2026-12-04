@@ -3840,11 +3840,23 @@ button:focus {
   border: 1px solid var(--fmjr--dkr2);
   box-shadow: 1px 1px 2px var(--fmjr--dkr3);
 }
+
+#experimental_spinner {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  height: 350px;
+  background-color: green;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 .grphcsflpgcntnts_ttm_main_crd {
   /*  background-color: var(--fmjr--dkr2); */
   border-radius: 3px;
   box-sizing: border-box;
   overflow: hidden;
+  width: 200px;
 }
 .grphcsflpgcntnts_ttm_main_crd_thumbnail {
   /*   background-color: var(--fmjr--dkr1);
@@ -8901,5 +8913,8 @@ button:focus {
   }
   #ctgry_ttlicon_icn {
     display: block;
+  }
+  .grphcsflpgcntnts_ttm_main_crd {
+    width: 120px;
   }
 }

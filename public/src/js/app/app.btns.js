@@ -1506,20 +1506,12 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
   const pages_arr = pages_arr_fuc(a_data);
   global_pages_arr_data = pages_arr;
   /*  console.log(pages_arr.length); */
-  /* app_btns_spinner_fuc(app_btns_getelem("grphcsflpgcntnts_bttm_main")); */
-  app_btns_getelem("grphcsflpgcntnts_bttm_main").innerHTML = `
- <div class="grphcsflpgcntnts_ttm_main_crd" style="height: 250px;"><br
-          /><br /><br /><br /></div>
-        <div class="grphcsflpgcntnts_ttm_main_crd" style="height: 250px;"><br
-          /><br /><br /><br /></div>
-        <div class="grphcsflpgcntnts_ttm_main_crd" style="height: 250px;"><br
-          /><br /><br /><br /></div>
-        <div class="grphcsflpgcntnts_ttm_main_crd" style="height: 250px;"><br
-          /><br /><br /><br /></div>
-        <div class="grphcsflpgcntnts_ttm_main_crd" style="height: 250px;"><br
-          /><br /><br /><br /></div>
- `;
-  console.log("skeleton script");
+  //add styles conflicting with columns (flex)
+  const p_el = app_btns_getelem("grphcsflpgcntnts_bttm_main");
+  p_el.style.display = "flex";
+  p_el.style.justifyContent = "center";
+  p_el.style.alignItems = "center";
+  app_btns_spinner_fuc(p_el);
 
   const btns_pnl = app_btns_getelem("grphcsflpgcntnts_ttm_lwstbttm");
   btns_pnl.innerHTML = "";
@@ -1546,7 +1538,7 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
   let emptied_prnt_e = false;
   //1.render, 2.dowload & cache, 3.render downloaded & cached flyers
   //steps 1 & 2
-  const rndr_flyrs_fuc = async (arg_cached_esponse) => {
+  const rndr_flyrs_fuc = async (arg_cached_esponse, arg_empty) => {
     const offline_img_blob = URL.createObjectURL(
       await arg_cached_esponse.blob(),
     );
@@ -1563,6 +1555,18 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
     chld_e.innerHTML = img_popuppnl;
     chld_e.style.visibility = "hidden";
     chld_e.appendChild(chld_e_img);
+    //empty prnt elem only once when flyrs are actually ready
+    if (arg_empty === false) {
+      prnt_e.innerHTML = "";
+      arg_empty = true;
+    }
+    //remove styles conflicting with columns (flex)
+    apply_styles_fuc = (e) => {
+      e.style.removeProperty("display");
+      e.style.removeProperty("justify-content");
+      e.style.removeProperty("align-items");
+    };
+    apply_styles_fuc(prnt_e);
     prnt_e.appendChild(chld_e);
 
     //smooth anima img elem insertion
@@ -1578,6 +1582,8 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
         );
       });
     }, 300);
+
+    return arg_empty;
   };
 
   const newly_cached_flyrs = [];
@@ -1586,13 +1592,7 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
     const cachedResponse = await caches.match(`${endpoint}/${img_url}`);
 
     if (cachedResponse) {
-      //empty prnt elem only once when flyrs are actually ready
-      if (emptied_prnt_e === false) {
-        prnt_e.innerHTML = "";
-        emptied_prnt_e = true;
-        /*   console.log("cached"); */
-      }
-      await rndr_flyrs_fuc(cachedResponse);
+      emptied_prnt_e = await rndr_flyrs_fuc(cachedResponse, emptied_prnt_e);
     } else {
       /*    console.log(`${endpoint}/${img_url}`, obj_data[i]); */
       const cache = await caches.open(obj_data[i]);
@@ -1605,15 +1605,9 @@ const reusable_pstrs_flyrs_render_fuc = async (a_data, a_endpoint) => {
   //steps 3
   if (newly_cached_flyrs.length > 0) {
     for (let i = 0; i < newly_cached_flyrs.length; i++) {
-      //empty prnt elem only once when flyrs are actually ready
-      if (emptied_prnt_e === false) {
-        prnt_e.innerHTML = "";
-        emptied_prnt_e = true;
-        /*   console.log("cached"); */
-      }
       const img_url = `${newly_cached_flyrs[i]}.webp`;
       const cachedResponse = await caches.match(`${endpoint}/${img_url}`);
-      await rndr_flyrs_fuc(cachedResponse);
+      emptied_prnt_e = await rndr_flyrs_fuc(cachedResponse, emptied_prnt_e);
     }
   }
 };
@@ -1729,10 +1723,19 @@ home.addEventListener("click", async (e) => {
     const prnt_e = app_api_getelem("grphcsflpgcntnts_bttm_main");
     const chld_e_classnm = "grphcsflpgcntnts_ttm_main_crd_thumbnail";
 
-    prnt_e.innerHTML = "";
+    /* prnt_e.innerHTML = ""; */
+    //add styles conflicting with columns (flex)
+    const p_el = app_btns_getelem("grphcsflpgcntnts_bttm_main");
+    p_el.style.display = "flex";
+    p_el.style.justifyContent = "center";
+    p_el.style.alignItems = "center";
+    app_btns_spinner_fuc(p_el);
+
+    let emptied_prnt_e = false;
+
     //1.render, 2.dowload & cache, 3.render downloaded & cached flyers
     //steps 1 & 2
-    const rndr_flyrs_fuc = async (arg_cached_esponse) => {
+    const rndr_flyrs_fuc = async (arg_cached_esponse, arg_empty) => {
       const offline_img_blob = URL.createObjectURL(
         await arg_cached_esponse.blob(),
       );
@@ -1748,6 +1751,22 @@ home.addEventListener("click", async (e) => {
       chld_e.innerHTML = img_popuppnl;
       chld_e.style.visibility = "hidden";
       chld_e.appendChild(chld_e_img);
+
+      //empty prnt elem only once when flyrs are actually ready
+      if (arg_empty === false) {
+        prnt_e.innerHTML = "";
+
+        arg_empty = true;
+      }
+
+      //remove styles conflicting with columns (flex)
+      apply_styles_fuc = (e) => {
+        e.style.removeProperty("display");
+        e.style.removeProperty("justify-content");
+        e.style.removeProperty("align-items");
+      };
+      apply_styles_fuc(prnt_e);
+
       prnt_e.appendChild(chld_e);
 
       //smooth anima img elem insertion
@@ -1763,6 +1782,8 @@ home.addEventListener("click", async (e) => {
           );
         });
       }, 300);
+
+      return arg_empty;
     };
 
     const newly_cached_flyrs = [];
@@ -1771,7 +1792,7 @@ home.addEventListener("click", async (e) => {
       const cachedResponse = await caches.match(`${endpoint}/${img_url}`);
 
       if (cachedResponse) {
-        await rndr_flyrs_fuc(cachedResponse);
+        emptied_prnt_e = await rndr_flyrs_fuc(cachedResponse, emptied_prnt_e);
       } else {
         /*  console.log(`${endpoint}/${img_url}`, obj_data[i]); */
         const cache = await caches.open(obj_data[i]);
@@ -1786,7 +1807,7 @@ home.addEventListener("click", async (e) => {
       for (let i = 0; i < newly_cached_flyrs.length; i++) {
         const img_url = `${newly_cached_flyrs[i]}.webp`;
         const cachedResponse = await caches.match(`${endpoint}/${img_url}`);
-        await rndr_flyrs_fuc(cachedResponse);
+        emptied_prnt_e = await rndr_flyrs_fuc(cachedResponse, emptied_prnt_e);
       }
     }
   }
