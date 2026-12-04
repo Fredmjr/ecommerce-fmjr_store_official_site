@@ -801,6 +801,12 @@ const apibsrvr = new MutationObserver((mutations) => {
           );
           //all posters & flyers total number
           el8.innerHTML = `${data_obj.all_flyers_count} in Collection`;
+          const p = home.querySelector("#grphc_dsgn_type_pstr_flyrs");
+          p.querySelector(
+            ".grphcsflpgcntnts_bttm_ctgry_crd_img_icncl",
+          ).style.filter =
+            "invert(24%) sepia(85%) saturate(2206%) hue-rotate(326deg)";
+
           //recent flyers
           const prnt_el = app_btns_getelem(
             "authrbookspgcntnts_maincntnts_err_icn_mgs_pnl",

@@ -1820,7 +1820,6 @@ home.addEventListener("click", async (e) => {
       .querySelectorAll(".semi_grphc_dsgn_type_pstr_flyrs_crdscl")
       .forEach((el) => {
         el.style.backgroundColor = "#f2f2f2";
-
         el.style.color = "#707070";
         el.style.border = "1px solid #707070";
       });
@@ -1828,9 +1827,11 @@ home.addEventListener("click", async (e) => {
     e.target.style.color = "#fff";
     e.target.style.border = "none";
     const rcnt_btn = app_btns_getelem("semi_grphc_dsgn_type_pstr_flyrs_0");
-    rcnt_btn.style.backgroundColor = "#f2f2f2";
-    rcnt_btn.style.color = "#707070";
-    rcnt_btn.style.border = "1px solid #707070";
+    if (!rcnt_btn) {
+      rcnt_btn.style.backgroundColor = "#f2f2f2";
+      rcnt_btn.style.color = "#707070";
+      rcnt_btn.style.border = "1px solid #707070";
+    }
   }
 });
 
@@ -4356,6 +4357,18 @@ home.addEventListener("click", async (e) => {
   ) {
     //beta version edit
     app_btns_getelem("grphcsflpgcntnts_ttm_lwstbttm").style.display = "none";
+    (() => {
+      home
+        .querySelectorAll(".grphcsflpgcntnts_bttm_ctgry_crd_img_icncl")
+        .forEach((e) => {
+          e.style.filter = "brightness(0) invert(1)";
+        });
+      const p = e.target.closest(".grphcsflpgcntnts_bttm_ctgry_crd");
+      p.querySelector(
+        ".grphcsflpgcntnts_bttm_ctgry_crd_img_icncl",
+      ).style.filter =
+        "invert(24%) sepia(85%) saturate(2206%) hue-rotate(326deg)";
+    })();
     const prnt_el = app_btns_getelem("grphcsflpgcntnts_bttm_main");
     if (prnt_el) {
       app_btns_getelem("grphcsflpgcntnts_bttm_semi_ctgry").style.display =
@@ -4408,12 +4421,14 @@ home.addEventListener("click", async (e) => {
   if (e.target.closest("#grphcsflpgcntnts_top_btncl_grpcsprjtsbtn")) {
     if (global_for_grphcs) {
       const a = app_btns_getelem("grphcsflpgcntnts_ttm");
-      a.innerHTML = `<div id="spnrpnl"><span><img class="ldngicn" width="30" src="dist/icons/loading.svg" alt=""></span></div>`;
-      a.style.minHeight = "400px";
-      setTimeout(() => {
-        a.style.height = "fit-content";
-        a.innerHTML = global_for_grphcs;
-      }, 2000);
+      if (a) {
+        a.innerHTML = `<div id="spnrpnl"><span><img class="ldngicn" width="30" src="dist/icons/loading.svg" alt=""></span></div>`;
+        a.style.minHeight = "400px";
+        setTimeout(() => {
+          a.style.height = "fit-content";
+          a.innerHTML = global_for_grphcs;
+        }, 2000);
+      }
     }
   }
 });
@@ -4633,7 +4648,7 @@ home.addEventListener("click", async (e) => {
       src="dist/imgs/ctgry/portfolio/${img_arg}.webp"
       id="portflpgcntnts_prtflocrds_coverimg_main_id"
       data-prtflo_img="portflpcntnts_prtflocrds_coverimg_id_${num}"
-    ></img>;`;
+    ></img>`;
 
     //load - indi imgs
     const data = await auth_lgn_request("/api/designimgsapi", "POST", {
